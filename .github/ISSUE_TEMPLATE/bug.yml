@@ -1,0 +1,53 @@
+name: Something does not work
+description: Setup, the app, chat or a scheduled run fails or shows something wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**This repo is public.** Never paste `westly.env`, tokens, memory files, your login or host names. Check logs and screenshots before you attach them."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      placeholder: "1. Run python3 setup.py  2. Choose ...  3. ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Setup, Phone app, Telegram, Discord, Scheduled run, Pings, Calendar, Mail, Health check, Something else]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit
+      description: Output of `git log -1 --format=%h`. After local commits, give the date you cloned instead
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Debian 13, Python 3.13, output of claude --version
+    validations:
+      required: true
+  - type: textarea
+    id: health
+    attributes:
+      label: Health report
+      description: "`bin/westly-health --report`. Remove host names first"
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Log lines
+      description: "`journalctl --user -u westly-bot --since -1h`, or the unit that failed. Remove private lines first"
+      render: text

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How do I configure it?
+    url: https://github.com/Memeslamic-Enterprises/westly-template/blob/main/docs/configuration.md
+    about: Settings, channels, calendar, mail and schedules
